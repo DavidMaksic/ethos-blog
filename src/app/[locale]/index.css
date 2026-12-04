@@ -939,19 +939,19 @@
 }
 
 .alert[data-alert-type='info'] {
-   @apply bg-[#e6ebffd5] dark:bg-[#535e8d86] text-[#5e678d] dark:text-[#d9def3d5];
+   @apply bg-[#e6ebffd5] dark:bg-[#535e8d86] text-[#5e678d] dark:text-[#d9def3d5] border border-[#c5d0ff41] dark:border-transparent;
 }
 
 .alert[data-alert-type='warning'] {
-   @apply bg-[#fff3dd] dark:bg-[#c6996371] text-[#7c674d] dark:text-[#dbd2c2];
+   @apply bg-[#fff3dd] dark:bg-[#c6996371] text-[#7c674d] dark:text-[#dbd2c2] border border-[#f5e2c09f] dark:border-transparent;
 }
 
 .alert[data-alert-type='error'] {
-   @apply bg-[#ffe6e6b6] dark:bg-[#8d565679] text-[#885a5a] dark:text-[#ffe6e6b6];
+   @apply bg-[#ffe6e6b6] dark:bg-[#8d565679] text-[#885a5a] dark:text-[#ffe6e6b6] border border-[#ffcdcd5d] dark:border-transparent;
 }
 
 .alert[data-alert-type='success'] {
-   @apply bg-[#d8f7d8b4] dark:bg-[#608a6086] text-[#627262] dark:text-[#efffefb4];
+   @apply bg-[#d8f7d8b4] dark:bg-[#608a6086] text-[#627262] dark:text-[#efffefb4] border border-[#c2e7c24d] dark:border-transparent;
 }
 
 /* .alert[data-alert-type='references'] {
@@ -1582,7 +1582,7 @@ input[type='password']::-ms-reveal {
 /* Layout panel */
 
 .panel {
-   @apply text-text border border-primary-300/80 dark:border-primary-300/40 px-12 py-6 rounded-[1.6rem] transition-[background-color] duration-[0.1];
+   @apply text-text bg-secondary dark:bg-primary-300/13 border border-quaternary/70 dark:border-primary-300/15 px-12 py-6 rounded-[1.6rem] transition-[background-color] duration-[0.1];
 
    .alert-icon-wrapper {
       display: none !important;
