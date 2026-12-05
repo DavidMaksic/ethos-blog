@@ -1122,15 +1122,15 @@ article .bn-file-block-content-wrapper {
 /* Background colors */
 
 [data-style-type='backgroundColor'][data-value='gray'] {
-   @apply bg-primary-300 text-primary-600! dark:text-primary-600/80!;
+   @apply bg-primary-300! text-primary-600! dark:text-primary-600/80!;
 }
 
 [data-style-type='backgroundColor'][data-value='brown'] {
-   @apply bg-[#e7d4cc] dark:bg-[#5f4c44] text-[#53392a]! dark:text-[#e6c2b2]!;
+   @apply bg-[#e7d4cc]! dark:bg-[#5f4c44]! text-[#53392a]! dark:text-[#e6c2b2]!;
 }
 
 [data-style-type='backgroundColor'][data-value='red'] {
-   @apply bg-[#e9d1d1] dark:bg-[#5f4040] text-[#4e2626]! dark:text-[#dbb3b3]!;
+   @apply bg-[#e9d1d1]! dark:bg-[#5f4040]! text-[#4e2626]! dark:text-[#dbb3b3]!;
 }
 
 [data-style-type='backgroundColor'][data-value='orange'] {

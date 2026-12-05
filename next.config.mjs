@@ -19,6 +19,7 @@ const nextConfig = {
          bodySizeLimit: '3mb',
       },
    },
+   agentRules: false,
 };
 
 const withNextIntl = createNextIntlPlugin();
