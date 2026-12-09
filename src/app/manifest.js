@@ -3,7 +3,7 @@ export default function manifest() {
       name: 'Ethos',
       short_name: 'Ethos',
       description:
-         'Ethos blog features many authors from across the world, who write on various topics connected to the concept of ethos - culture, customs, values, ethics...',
+         'Ethos blog features many authors from across the world, who write on various topics connected to the concept of ethos - culture, customs, values...',
       start_url: '/',
       display: 'standalone',
       background_color: '#f1f5f9',
