@@ -67,7 +67,7 @@ function ArticleOptionItem({
             ) : (
                <span
                   className={clsx(
-                     'text-base font-sans font-bold md:text-2xl sm:text-lg transition-200',
+                     'text-base font-serif font-bold md:text-2xl sm:text-lg transition-200',
                      styles.hoverText,
                   )}
                >

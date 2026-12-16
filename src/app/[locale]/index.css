@@ -447,8 +447,7 @@
          4000px 2500px at 1000px 100%,
          #e3abffff 0px,
          transparent 25%
-      ),
-      radial-gradient(circle at bottom, #f5f5f5, transparent);
+      );
 }
 
 [data-theme='dark'] .background-gradient {
@@ -468,8 +467,7 @@
          1600px 1100px at 1050px 100%,
          #56409c5b 0px,
          transparent 50%
-      ),
-      radial-gradient(circle at bottom, var(--color-primary), transparent);
+      );
 }
 
 @media (max-width: 1580px) {
@@ -484,8 +482,7 @@
             2400px 1800px at 850px 100%,
             #e3abffff 0px,
             transparent 25%
-         ),
-         radial-gradient(circle at bottom, #f5f5f5, transparent);
+         );
    }
 
    [data-theme='dark'] .background-gradient {
@@ -509,8 +506,7 @@
             1200px 900px at 900px 100%,
             #56409c5b 0px,
             transparent 50%
-         ),
-         radial-gradient(circle at bottom, var(--color-primary), transparent);
+         );
    }
 }
 
@@ -526,8 +522,7 @@
             3000px 2000px at 700px 100%,
             #e3abffff 0px,
             transparent 25%
-         ),
-         radial-gradient(circle at bottom, #f5f5f5, transparent);
+         );
    }
 
    [data-theme='dark'] .background-gradient {
@@ -551,8 +546,7 @@
             2000px 1100px at 700px 100%,
             #56409c5b 0px,
             transparent 50%
-         ),
-         radial-gradient(circle at bottom, var(--color-primary), transparent);
+         );
    }
 }
 
@@ -568,8 +562,7 @@
             3000px 2000px at 600px 100%,
             #e3abffff 0px,
             transparent 25%
-         ),
-         radial-gradient(circle at bottom, #f5f5f5, transparent);
+         );
    }
 
    [data-theme='dark'] .background-gradient {
@@ -588,15 +581,13 @@
             2000px 1100px at 400px 100%,
             #4e4277c5 0px,
             transparent 50%
-         ),
-         radial-gradient(circle at bottom, var(--color-primary), transparent);
+         );
    }
 
    .auth-background-gradient {
       background-image:
          radial-gradient(600px 600px at 0 0, #ffeab5 0, #0000 85%),
-         radial-gradient(1200px 1300px at 900px 160%, #da90ff 0, #0000 85%),
-         radial-gradient(circle at bottom, #f5f5f5, #0000);
+         radial-gradient(1200px 1300px at 900px 160%, #da90ff 0, #0000 85%);
    }
 
    [data-theme='dark'] .auth-background-gradient {
@@ -618,8 +609,7 @@
             2400px 2400px at 500px 100%,
             #e3abffff 0px,
             transparent 25%
-         ),
-         radial-gradient(circle at bottom, #f5f5f5, transparent);
+         );
    }
 
    [data-theme='dark'] .background-gradient {
@@ -638,8 +628,7 @@
             2000px 1400px at 300px 100%,
             #4e4277c5 0px,
             transparent 50%
-         ),
-         radial-gradient(circle at bottom, var(--color-primary), transparent);
+         );
    }
 }
 
@@ -655,8 +644,7 @@
             2400px 2000px at 500px 100%,
             #e3abffff 0px,
             transparent 25%
-         ),
-         radial-gradient(circle at bottom, #f5f5f5, transparent);
+         );
    }
 
    [data-theme='dark'] .background-gradient {
@@ -675,8 +663,7 @@
             1100px 1100px at 300px 100%,
             #4e4277c5 0px,
             transparent 50%
-         ),
-         radial-gradient(circle at bottom, var(--color-primary), transparent);
+         );
    }
 }
 
@@ -692,8 +679,7 @@
             2000px 1000px at 600px 100%,
             #e3abffff 0px,
             transparent 50%
-         ),
-         radial-gradient(circle at bottom, #f5f5f5, transparent);
+         );
    }
 
    [data-theme='dark'] .background-gradient {
@@ -712,8 +698,7 @@
             900px 900px at 220px 100%,
             #4e4277c5 0px,
             transparent 50%
-         ),
-         radial-gradient(circle at bottom, var(--color-primary), transparent);
+         );
    }
 }
 
@@ -729,8 +714,7 @@
             1600px 800px at 400px 100%,
             #e3abffff 0px,
             transparent 50%
-         ),
-         radial-gradient(circle at bottom, #f5f5f5, transparent);
+         );
    }
 
    [data-theme='dark'] .background-gradient {
@@ -749,8 +733,7 @@
             800px 800px at 190px 100%,
             #4e4277c5 0px,
             transparent 50%
-         ),
-         radial-gradient(circle at bottom, var(--color-primary), transparent);
+         );
    }
 }
 
@@ -953,18 +936,6 @@
 .alert[data-alert-type='success'] {
    @apply bg-[#d8f7d8b4] dark:bg-[#608a6086] text-[#627262] dark:text-[#efffefb4] border border-[#c2e7c24d] dark:border-transparent;
 }
-
-/* .alert[data-alert-type='references'] {
-   @apply text-text border border-primary-300/80 dark:border-primary-300/40 pl-12 pr-10 xs:px-9 py-6;
-
-   .alert-icon-wrapper {
-      display: none !important;
-   }
-
-   strong {
-      @apply text-primary-600/90! dark:text-primary-600/73!;
-   }
-} */
 
 .alert-icon-wrapper {
    display: flex;

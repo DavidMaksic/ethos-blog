@@ -28,6 +28,7 @@ function CommentListHeader({ comments, commentsNum }) {
                   label: t('Sort.oldest'),
                },
             ]}
+            isArticle={true}
          />
       </div>
    );

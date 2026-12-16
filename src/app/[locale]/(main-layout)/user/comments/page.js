@@ -36,10 +36,10 @@ async function Page({ searchParams }) {
    const sortedComments = getSortedItems(searchParam?.sort, userComments, true);
 
    return (
-      <div className="flex flex-col gap-8 lg:gap-6 h-full grow">
+      <div className="flex flex-col gap-8 lg:gap-6 flex-1 min-h-0">
          <h1 className="sr-only">{t('H1.profile-page-comments')}</h1>
 
-         <div className="flex items-center justify-between">
+         <div className="flex shrink-0 items-center justify-between">
             <UserCommentLabel noComments={!!userComments.length} />
 
             <div
@@ -64,7 +64,7 @@ async function Page({ searchParams }) {
 
          {sortedComments?.length ? (
             <div
-               className={`max-h-[650px] 2xl:max-h-[597px] xl:max-h-[46.7rem] lg:max-h-[35.5rem] md:max-h-[47.55rem] sm:max-h-[67vh] xs:max-h-[70vh] overflow-y-scroll scrollbar rounded-3xl bg-white dark:bg-primary-300/10 border border-quaternary dark:border-primary-300/15 box-shadow ${
+               className={`min-h-0 overflow-y-auto scrollbar rounded-3xl bg-white dark:bg-primary-300/10 border border-quaternary dark:border-primary-300/15 box-shadow ${
                   sortedComments?.length === 1 && 'mb-70'
                }`}
             >
