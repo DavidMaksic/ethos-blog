@@ -20,6 +20,10 @@ const nextConfig = {
       },
    },
    agentRules: false,
+   experimental: {
+      agentUpgrade: false,
+      agentFeedback: false,
+   },
 };
 
 const withNextIntl = createNextIntlPlugin();
