@@ -102,7 +102,7 @@ function CommentInput({ article, commentLength }) {
    return (
       <div className="comment-section scroll-mt-20! flex flex-col gap-1.5 mt-20 font-secondary">
          <div className="flex gap-4">
-            <div className="py-3 px-2 sm:hidden">
+            <div className="py-3 px-2 md:hidden">
                {mounted && user ? (
                   <div className="relative block size-16">
                      <Image

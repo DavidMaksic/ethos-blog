@@ -62,19 +62,19 @@ export default function FilterDrawer({ children }) {
             aria-describedby={undefined}
             className="rounded-t-3xl border-0 bg-white/92 backdrop-blur-xl dark:bg-primary/70 dark:backdrop-blur-3xl text-text dark:text-primary-600/90 outline-none data-[vaul-drawer-direction=bottom]:max-h-[85dvh]"
          >
-            <DrawerTitle className="pt-6 pb-1 text-3xl font-semibold text-primary-600 md:dark:text-primary-600/80 text-center">
+            <DrawerTitle className="pt-6 pb-1 text-3xl font-semibold text-primary-600 dark:text-primary-600/80 text-center">
                {t('Filters.title')}
             </DrawerTitle>
 
             <div className="flex flex-col gap-8 overflow-y-auto pt-8 pb-12 px-12">
                {children}
 
-               <div className="mt-0.5 flex items-center gap-3 px-5 py-5 sm:pb-0 sm:pt-8 sm:px-0 border-t border-primary-200/80 dark:border-primary-300/30 order-4 text-3xl">
+               <div className="mt-0.5 flex items-center gap-3 pb-0 pt-8 px-0 border-t border-primary-200/80 dark:border-primary-300/30 order-4 text-3xl">
                   <button
                      type="button"
                      onClick={clearAll}
                      disabled={!hasActiveFilters}
-                     className={`w-full h-14 rounded-2xl items-center gap-2 bg-white dark:bg-primary-300/30 disabled:opacity-60 border border-primary-200 dark:border-primary-300/30 dark:text-primary-600 shadow-xs text-center cursor-pointer transition tracking-wide sm:pt-1 ${fontClass}`}
+                     className={`w-full h-14 rounded-2xl items-center gap-2 bg-white dark:bg-primary-300/30 disabled:opacity-60 border border-primary-200 dark:border-primary-300/30 dark:text-primary-600 shadow-xs text-center cursor-pointer transition tracking-wide pt-1 ${fontClass}`}
                   >
                      {t('Filters.clear-all')}
                   </button>
@@ -82,7 +82,7 @@ export default function FilterDrawer({ children }) {
                   <DrawerClose asChild>
                      <button
                         type="button"
-                        className={`w-full h-14 rounded-2xl items-center gap-2 bg-accent-400 dark:bg-accent-300/55 text-white shadow-link-btn dark:shadow-none text-center cursor-pointer transition tracking-wide sm:pt-1 ${fontClass}`}
+                        className={`w-full h-14 rounded-2xl items-center gap-2 bg-accent-400 dark:bg-accent-300/55 text-white shadow-link-btn dark:shadow-none text-center cursor-pointer transition tracking-wide pt-1 ${fontClass}`}
                      >
                         {t('Filters.done')}
                      </button>

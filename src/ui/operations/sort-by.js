@@ -52,7 +52,7 @@ function SortBy({
          >
             <DropdownMenu modal={false}>
                <DropdownMenuTrigger
-                  className={`flex w-full justify-between items-center md:gap-3 px-3 py-[0.5rem] md:py-2.5! xs:py-[5px] pl-5 cursor-pointer outline-none rounded-xl md:rounded-2xl bg-white dark:bg-primary-300/15 dark:hover:bg-primary-300/10 text-primary-500 md:text-inherit border border-tertiary dark:border-primary-300/10 shadow-2xs transition-200 ${isArchive && 'md:text-[1.8rem] md:pl-7'}`}
+                  className={`flex w-full justify-between items-center md:gap-3 px-3 py-[0.5rem] md:py-2.5! xs:py-[5px] pl-5 cursor-pointer outline-none rounded-xl md:rounded-2xl bg-white dark:bg-primary-300/15 dark:hover:bg-primary-300/10 text-primary-500 md:text-inherit border border-tertiary dark:border-primary-300/10 shadow-2xs transition-200 ${isArchive && 'md:text-[1.8rem] md:pl-7 md:dark:bg-primary-300/30!'}`}
                >
                   {current.label}
                   <LuChevronDown className="size-5 md:size-6.5 translate-y-px md:mr-1 text-primary-400" />
