@@ -13,7 +13,6 @@ import { getTranslations } from 'next-intl/server';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { ThemeProvider } from 'next-themes';
 import { WEBSITE_URL } from '@/src/utils/config';
-import { getViewport } from '@/lib/viewport';
 import { routing } from '@/src/i18n/routing';
 import { Toaster } from 'react-hot-toast';
 
@@ -63,8 +62,6 @@ const cormorantSC = Cormorant_SC({
    variable: '--font-cormorantSC',
    adjustFontFallback: true,
 });
-
-export const generateViewport = getViewport;
 
 export async function generateMetadata({ params }) {
    const [param, t] = await Promise.all([params, getTranslations()]);

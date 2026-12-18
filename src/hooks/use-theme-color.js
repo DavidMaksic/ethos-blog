@@ -14,18 +14,15 @@ export function useThemeColor() {
 
       // - Update browser theme color
       const color = resolvedTheme === 'dark' ? '#27251F' : '#fafafa';
-      const metas = document.querySelectorAll('meta[name="theme-color"]');
+      const meta = document.querySelector('meta[name="theme-color"]');
 
-      if (metas.length) {
-         metas.forEach((m) => {
-            m.removeAttribute('media');
-            m.setAttribute('content', color);
-         });
+      if (meta) {
+         meta.setAttribute('content', color);
       } else {
-         const meta = document.createElement('meta');
-         meta.name = 'theme-color';
-         meta.content = color;
-         document.head.appendChild(meta);
+         const newMeta = document.createElement('meta');
+         newMeta.setAttribute('name', 'theme-color');
+         newMeta.setAttribute('content', color);
+         document.head.appendChild(newMeta);
       }
    }, [resolvedTheme]);
 }
