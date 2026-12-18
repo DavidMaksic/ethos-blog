@@ -266,7 +266,7 @@
       @apply border-border outline-ring/50;
    }
    body {
-      @apply bg-background text-foreground;
+      @apply text-foreground;
    }
    html {
       @apply font-sans bg-background;
@@ -276,6 +276,11 @@
    }
    html.light {
       color-scheme: light;
+   }
+   html {
+      background-color: var(--color-bg);
+      /* scrollbar-width: thin; */
+      scrollbar-color: var(--color-scrollbar) transparent;
    }
 }
 
@@ -1142,6 +1147,8 @@ article .bn-file-block-content-wrapper {
 /* Scrollbar style */
 
 .scrollbar {
+   scrollbar-color: var(--color-scrollbar) transparent;
+
    &::-webkit-scrollbar {
       width: 2px;
    }
