@@ -125,28 +125,31 @@ function CommentInput({ article, commentLength }) {
                      ? 'pointer-events-none opacity-60'
                      : ''
                }`}
-               onClick={() => {
-                  if (!session) setIsOpen(true);
-               }}
             >
-               <TextareaAutosize
-                  minRows={1}
-                  maxRows={24}
-                  maxLength={commentLength}
-                  value={text}
-                  name="content"
-                  className={`w-full h-auto min-h-fit border text-primary-600 dark:text-text rounded-3xl px-10 pb-18 py-7 pr-11 text-[1.4rem] 2xl:text-[1.3rem] md:text-[1.6rem] xs:text-[1.5rem] md:leading-9 xs:leading-[1.4] transition-bg_border flex-grow outline-none scrollbar transition-200 md:placeholder:text-[1.6rem] ${!mounted || !session ? 'pointer-events-none' : ''} ${
-                     text.length > commentLength || error
-                        ? 'border-red-400 dark:border-red-400/60'
-                        : ' border-primary-300 dark:border-primary-300/50'
-                  }`}
-                  placeholder={t('placeholder')}
-                  onChange={handleChange}
-               />
+               <div
+                  onClick={() => {
+                     if (!session) setIsOpen(true);
+                  }}
+               >
+                  <TextareaAutosize
+                     minRows={1}
+                     maxRows={24}
+                     maxLength={commentLength}
+                     value={text}
+                     name="content"
+                     className={`w-full h-auto min-h-fit border text-primary-600 dark:text-text rounded-3xl px-10 pb-18 py-7 pr-11 text-[1.4rem] 2xl:text-[1.3rem] md:text-[1.6rem] xs:text-[1.5rem] md:leading-9 xs:leading-[1.4] transition-bg_border flex-grow outline-none scrollbar transition-200 md:placeholder:text-[1.6rem] ${!mounted || !session ? 'pointer-events-none' : ''} ${
+                        text.length > commentLength || error
+                           ? 'border-red-400 dark:border-red-400/60'
+                           : ' border-primary-300 dark:border-primary-300/50'
+                     }`}
+                     placeholder={t('placeholder')}
+                     onChange={handleChange}
+                  />
+               </div>
 
                <div className="relative">
                   <button
-                     className={`absolute right-6 bottom-6 rounded-full bg-gradient-to-r from-accent-300/90 dark:from-accent-300/80 to-accent-600/70 dark:to-accent-600/80 hover:from-primary hover:to-primary border-2 border-transparent hover:border-accent/80 shadow-md hover:shadow-none dark:shadow-none transition-[box-shadow,opacity,border,--tw-gradient-from,--tw-gradient-to] duration-300 bg-origin-border group cursor-pointer ${
+                     className={`absolute right-6 bottom-6 rounded-full bg-linear-to-r from-accent-300/90 dark:from-accent-300/80 to-accent-600/70 dark:to-accent-600/80 hover:from-primary hover:to-primary border-2 border-transparent hover:border-accent/80 shadow-md hover:shadow-none dark:shadow-none transition-[box-shadow,opacity,border,--tw-gradient-from,--tw-gradient-to] duration-300 bg-origin-border group cursor-pointer ${
                         mounted && isPending
                            ? 'from-primary to-primary border-accent/80! shadow-none bg-none!'
                            : ''

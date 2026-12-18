@@ -6,7 +6,7 @@ function AnimationWrapper({ type, comments, children }) {
    if (type === 'comments')
       return (
          <motion.div
-            className="flex flex-col gap-6"
+            className={`flex flex-col gap-6 ${!comments.length && 'pointer-events-none'}`}
             initial={false}
             animate={{
                opacity: comments.length ? 1 : 0,
