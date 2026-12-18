@@ -138,7 +138,7 @@ export async function deleteUserAccount(previousState, formData) {
    const isOAuth = formData.get('isOAuth') === 'true';
 
    // 1. Collect affected article slugs
-   const [comments, replies, likes] = await Promise.all([
+   const [comments, replies, likes, bookmarks] = await Promise.all([
       supabaseAdmin
          .from('comments')
          .select('articles(slug)')
@@ -148,17 +148,25 @@ export async function deleteUserAccount(previousState, formData) {
          .select('comments(articles(slug))')
          .eq('user_id', userID),
       supabaseAdmin
+         .from('bookmarks')
+         .select('articles(slug)')
+         .eq('user_id', userID),
+      supabaseAdmin
          .from('likes')
          .select('articles(slug)')
          .eq('user_id', userID),
    ]);
 
    const slugs = new Set();
+
    comments.data?.forEach(
       (r) => r.articles?.slug && slugs.add(r.articles.slug),
    );
    replies.data?.forEach(
       (r) => r.comments?.articles?.slug && slugs.add(r.comments.articles.slug),
+   );
+   bookmarks.data?.forEach(
+      (r) => r.articles?.slug && slugs.add(r.articles.slug),
    );
    likes.data?.forEach((r) => r.articles?.slug && slugs.add(r.articles.slug));
 
