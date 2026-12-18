@@ -9,9 +9,10 @@ import WelcomeEmail, {
    getWelcomeSubject,
 } from '@/src/ui/email/welcome-template';
 
-import { revalidatePath, unstable_cache, updateTag } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
 import { supabaseAdmin } from './supabase-admin';
+import { getSettings } from './data-service';
 import { randomUUID } from 'crypto';
 import { hasLocale } from 'next-intl';
 import { MAX_SIZE } from '../utils/config';
@@ -20,7 +21,6 @@ import { headers } from 'next/headers';
 import { resend } from '@/src/lib/resend';
 import { auth } from '@/src/lib/auth';
 import { z } from 'zod';
-import { getSettings } from './data-service';
 
 export async function updateUser(previousState, formData) {
    const session = await auth.api.getSession({
@@ -130,39 +130,59 @@ export async function updateImage(previousState, formData) {
 }
 
 export async function deleteUserAccount(previousState, formData) {
-   const session = await auth.api.getSession({
-      headers: await headers(),
-   });
-
+   const session = await auth.api.getSession({ headers: await headers() });
    if (!session) throw new Error('You must be logged in');
 
+   const userID = session.user.id;
    const password = formData.get('password');
    const isOAuth = formData.get('isOAuth') === 'true';
 
-   // 1. Delete image from storage if one exists
-   const userImage = session.user.image;
+   // 1. Collect affected article slugs
+   const [comments, replies, likes] = await Promise.all([
+      supabaseAdmin
+         .from('comments')
+         .select('articles(slug)')
+         .eq('user_id', userID),
+      supabaseAdmin
+         .from('replies')
+         .select('comments(articles(slug))')
+         .eq('user_id', userID),
+      supabaseAdmin
+         .from('likes')
+         .select('articles(slug)')
+         .eq('user_id', userID),
+   ]);
 
+   const slugs = new Set();
+   comments.data?.forEach(
+      (r) => r.articles?.slug && slugs.add(r.articles.slug),
+   );
+   replies.data?.forEach(
+      (r) => r.comments?.articles?.slug && slugs.add(r.comments.articles.slug),
+   );
+   likes.data?.forEach((r) => r.articles?.slug && slugs.add(r.articles.slug));
+
+   // 2. Delete the account
+   await auth.api.deleteUser({
+      headers: await headers(),
+      body: { ...(!isOAuth && { password }) },
+   });
+
+   // 3. Revalidate only after success
+   slugs.forEach((slug) => updateTag(`article-${slug}`));
+
+   // 4. Clean up the image only after success
+   const userImage = session.user.image;
    if (userImage?.includes('/user-images/')) {
       const imagePath = userImage.split('/user-images/')[1];
-
       if (imagePath) {
          const { error } = await supabaseAdmin.storage
             .from('user-images')
             .remove([imagePath]);
-
          if (error) console.error('Image cleanup failed:', error.message);
       }
    }
 
-   // 2. Delete user account
-   const { error } = await auth.api.deleteUser({
-      headers: await headers(),
-      body: {
-         ...(!isOAuth && { password }),
-      },
-   });
-
-   if (error) throw new Error(error.message);
    return { success: true };
 }
 
