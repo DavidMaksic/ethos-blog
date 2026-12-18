@@ -68,7 +68,7 @@ function CommentInput({ article, commentLength }) {
       formData.set('locale', locale);
       formData.set('slug', article.slug);
       formData.set('articleID', article.id);
-      action(formData, commentLength);
+      action(formData);
    }
 
    // Success handling

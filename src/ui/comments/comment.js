@@ -134,19 +134,19 @@ const Comment = forwardRef(
                   className={`flex flex-col gap-5 xs:gap-4 bg-secondary dark:bg-primary-200 md:dark:bg-primary-300/15 box-shadow rounded-3xl px-14 sm:px-12 xs:px-10 py-10 sm:py-8 xs:py-5.5 scroll-mt-28! transition duration-300 ${mounted && isPending ? 'pointer-events-none' : ''}`}
                >
                   <div className="flex items-center justify-between">
-                     <div className="flex items-center gap-4">
+                     <div className="flex items-center gap-3">
                         <div className="relative size-10 md:size-11 sm:size-9 select-none">
-                           <UserImage url={mounted ? user?.image : undefined} />
+                           <UserImage url={comment.commenter?.image} />
                         </div>
 
                         <div className="flex xs:flex-wrap items-center gap-2 3xs:gap-y-0.5! md:text-2xl sm:text-[1.4rem]">
-                           {mounted && (
-                              <span className="font-semibold">
-                                 {!isMobile
-                                    ? user?.name
-                                    : user?.name?.split(' ')[0].slice(0, 10)}
-                              </span>
-                           )}
+                           <span className="font-semibold">
+                              {!isMobile
+                                 ? comment.commenter?.name
+                                 : comment.commenter?.name
+                                      ?.split(' ')[0]
+                                      .slice(0, 10)}
+                           </span>
                            {isAuthor && (
                               <span
                                  className={`px-2.5 py-0.5 bg-accent-400/20 dark:bg-accent-300/40 text-accent-600 dark:text-accent-50/70 rounded-xl font-semibold dark:font-medium ${locale === 'sr' && 'pb-1 pt-px!'}`}

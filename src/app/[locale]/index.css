@@ -279,7 +279,6 @@
    }
    html {
       background-color: var(--color-bg);
-      /* scrollbar-width: thin; */
       scrollbar-color: var(--color-scrollbar) transparent;
    }
 }

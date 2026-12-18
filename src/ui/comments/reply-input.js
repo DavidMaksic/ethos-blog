@@ -63,7 +63,7 @@ const ReplyInput = forwardRef(
          formData.set('slug', slug);
          formData.set('commentID', commentID);
          formData.set('articleID', articleID);
-         action(formData, commentLength);
+         action(formData);
       }
 
       // Success handling

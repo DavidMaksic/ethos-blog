@@ -13,7 +13,7 @@ import {
 import { LuBookmark, LuLogOut, LuUserRoundPen } from 'react-icons/lu';
 import { TbLayoutDashboard } from 'react-icons/tb';
 import { useRef, useState } from 'react';
-import { Link, useRouter } from '@/src/i18n/navigation';
+import { Link, usePathname, useRouter } from '@/src/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { FaRegComment } from 'react-icons/fa6';
 import { authClient } from '@/src/lib/auth-client';
@@ -32,6 +32,7 @@ function ProfileButton() {
 
    const t = useTranslations('Profile');
    const router = useRouter();
+   const pathname = usePathname();
 
    const links = [
       {
@@ -58,7 +59,16 @@ function ProfileButton() {
 
    const handleLogout = async () => {
       await authClient.signOut({
-         fetchOptions: { onSuccess: () => router.push('/') },
+         fetchOptions: {
+            onSuccess: () => {
+               const isProtected =
+                  pathname === '/user' || pathname.startsWith('/user/');
+               if (isProtected) {
+                  router.push('/');
+               }
+               router.refresh();
+            },
+         },
       });
    };
 

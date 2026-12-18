@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { unstable_cache } from 'next/cache';
 import { supabaseAdmin } from './supabase-admin';
 import { supabase } from '@/src/lib/supabase';
 import { notFound } from 'next/navigation';
@@ -17,26 +18,36 @@ export async function getArticles() {
    return data;
 }
 
-export async function getArticle(slug) {
-   const url = `${process.env.SUPABASE_URL}/rest/v1/articles?select=*,categories(*),authors(*),likes(*),comments(*,replies(*))&comments.order=created_at.asc&comments.replies.order=created_at.asc&slug=eq.${slug}&status=eq.published`;
+export const getArticle = async (slug) => {
+   const article = await unstable_cache(
+      async () => {
+         const { data, error } = await supabaseAdmin
+            .from('articles')
+            .select(
+               '*, categories(*), authors(*), likes(*), comments(*, commenter:users(name, image), replies(*, commenter:users(name, image)))',
+            )
+            .eq('slug', slug)
+            .eq('status', 'published')
+            .order('created_at', {
+               referencedTable: 'comments',
+               ascending: true,
+            })
+            .order('created_at', {
+               referencedTable: 'comments.replies',
+               ascending: true,
+            })
+            .maybeSingle();
 
-   const res = await fetch(url, {
-      headers: {
-         apikey: process.env.SUPABASE_KEY,
-         Authorization: `Bearer ${process.env.SUPABASE_KEY}`,
+         if (error) throw error;
+         return data;
       },
-      next: {
-         tags: [`article-${slug}`],
-      },
-   });
+      ['article', slug],
+      { tags: [`article-${slug}`] },
+   )();
 
-   if (!res.ok) notFound();
-
-   const data = await res.json();
-   if (!data[0]) return notFound();
-
-   return data[0];
-}
+   if (!article) notFound();
+   return article;
+};
 
 export async function getArticleMetadata(slug) {
    const { data, error } = await supabase

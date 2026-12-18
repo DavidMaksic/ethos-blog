@@ -93,7 +93,7 @@ export async function generateStaticParams() {
 async function Page({ params }) {
    const { slug, locale } = await params;
 
-   const [article, articles, bookmarks, comment_length, t] = await Promise.all([
+   const [article, articles, bookmarks, settings, t] = await Promise.all([
       getArticle(slug),
       getArticles(),
       getBookmarks(),
@@ -178,7 +178,7 @@ async function Page({ params }) {
 
             <CommentInput
                article={article}
-               commentLength={comment_length.comment_length}
+               commentLength={settings.comment_length}
             />
 
             <AnimationWrapper type="comments" comments={comments}>
@@ -192,7 +192,7 @@ async function Page({ params }) {
                <CommentList
                   comments={comments}
                   article={article}
-                  commentLength={comment_length.comment_length}
+                  commentLength={settings.comment_length}
                   author={author}
                />
             </AnimationWrapper>

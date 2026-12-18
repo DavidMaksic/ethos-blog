@@ -71,7 +71,7 @@ function SortBy({
                      <DropdownMenuItem
                         key={item.value}
                         onClick={() => handler('sort', item.value)}
-                        className={`justify-between py-2 pl-4 pr-3 text-xl hover:text-text! ${isArchive && 'md:text-[1.8rem]'}`}
+                        className={`justify-between py-2 pl-4 pr-3 text-xl hover:text-text! ${isArchive && 'md:text-[1.8rem]'} ${isArticle && 'sm:text-[1.4rem]'}`}
                      >
                         {item.label}
                         {item.value === current.value && (

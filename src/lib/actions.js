@@ -9,7 +9,7 @@ import WelcomeEmail, {
    getWelcomeSubject,
 } from '@/src/ui/email/welcome-template';
 
-import { revalidatePath, updateTag } from 'next/cache';
+import { revalidatePath, unstable_cache, updateTag } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
 import { supabaseAdmin } from './supabase-admin';
 import { randomUUID } from 'crypto';
@@ -20,6 +20,7 @@ import { headers } from 'next/headers';
 import { resend } from '@/src/lib/resend';
 import { auth } from '@/src/lib/auth';
 import { z } from 'zod';
+import { getSettings } from './data-service';
 
 export async function updateUser(previousState, formData) {
    const session = await auth.api.getSession({
@@ -202,7 +203,7 @@ export async function removeBookmark(articleID, slug) {
    updateTag(`article-${slug}`);
 }
 
-export async function addComment(previousState, formData, commentLength) {
+export async function addComment(previousState, formData) {
    const raw = formData.get('locale');
    const locale = hasLocale(routing.locales, raw) ? raw : routing.defaultLocale;
 
@@ -211,6 +212,7 @@ export async function addComment(previousState, formData, commentLength) {
    const session = await auth.api.getSession({
       headers: await headers(),
    });
+
    if (!session) throw new Error('You must be logged in');
 
    const userID = session.user.id;
@@ -218,7 +220,9 @@ export async function addComment(previousState, formData, commentLength) {
    const articleID = formData.get('articleID');
    const slug = formData.get('slug');
 
-   const schema = commentSchema(t, commentLength);
+   const { comment_length } = await getSettings();
+
+   const schema = commentSchema(t, comment_length);
    const parsed = schema.safeParse({
       content: rawContent,
    });
@@ -253,13 +257,7 @@ export async function addComment(previousState, formData, commentLength) {
    return { success: true };
 }
 
-export async function editComment(
-   commentID,
-   text,
-   slug,
-   commentLength,
-   rawLocale,
-) {
+export async function editComment(commentID, text, slug, rawLocale) {
    const locale = hasLocale(routing.locales, rawLocale)
       ? rawLocale
       : routing.defaultLocale;
@@ -269,10 +267,13 @@ export async function editComment(
    const session = await auth.api.getSession({
       headers: await headers(),
    });
+
    if (!session) throw new Error('You must be logged in');
 
+   const { comment_length } = await getSettings();
+
    const userID = session.user.id;
-   const schema = commentSchema(t, commentLength);
+   const schema = commentSchema(t, comment_length);
    const parsed = schema.safeParse({ content: text });
 
    if (!parsed.success) {
@@ -320,7 +321,7 @@ export async function deleteComment(commentID, slug) {
    return { success: true };
 }
 
-export async function addReply(previousState, formData, commentLength) {
+export async function addReply(previousState, formData) {
    const raw = formData.get('locale');
    const locale = hasLocale(routing.locales, raw) ? raw : routing.defaultLocale;
 
@@ -329,6 +330,7 @@ export async function addReply(previousState, formData, commentLength) {
    const session = await auth.api.getSession({
       headers: await headers(),
    });
+
    if (!session) throw new Error('You must be logged in');
 
    const userID = session.user.id;
@@ -337,7 +339,9 @@ export async function addReply(previousState, formData, commentLength) {
    const commentID = formData.get('commentID');
    const slug = formData.get('slug');
 
-   const schema = commentSchema(t, commentLength);
+   const { comment_length } = await getSettings();
+
+   const schema = commentSchema(t, comment_length);
    const parsed = schema.safeParse({
       content: rawContent,
    });
@@ -374,7 +378,7 @@ export async function addReply(previousState, formData, commentLength) {
    return { success: true };
 }
 
-export async function editReply(replyID, text, slug, commentLength, rawLocale) {
+export async function editReply(replyID, text, slug, rawLocale) {
    const locale = hasLocale(routing.locales, rawLocale)
       ? rawLocale
       : routing.defaultLocale;
@@ -386,8 +390,10 @@ export async function editReply(replyID, text, slug, commentLength, rawLocale) {
    });
    if (!session) throw new Error('You must be logged in');
 
+   const { comment_length } = await getSettings();
+
    const userID = session.user.id;
-   const schema = commentSchema(t, commentLength);
+   const schema = commentSchema(t, comment_length);
    const parsed = schema.safeParse({ content: text });
 
    if (!parsed.success) {
