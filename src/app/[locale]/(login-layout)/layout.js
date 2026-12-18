@@ -9,6 +9,7 @@ import {
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { LanguageProvider } from '@/src/context/language-context';
 import { ThemeProvider } from 'next-themes';
+import { getViewport } from '@/lib/viewport';
 import { notFound } from 'next/navigation';
 import { routing } from '@/src/i18n/routing';
 import { Toaster } from 'react-hot-toast';
@@ -45,9 +46,7 @@ const greatVibes = Great_Vibes({
    variable: '--font-greatVibes',
 });
 
-export const viewport = {
-   viewportFit: 'cover',
-};
+export const generateViewport = getViewport;
 
 async function Layout({ children, params }) {
    const { locale } = await params;
