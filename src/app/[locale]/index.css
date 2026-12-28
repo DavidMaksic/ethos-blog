@@ -1146,7 +1146,7 @@ article .bn-file-block-content-wrapper {
 /* Scrollbar style */
 
 .scrollbar {
-   scrollbar-color: var(--color-scrollbar) transparent;
+   scrollbar-color: auto; /* re-enables ::-webkit-scrollbar */
 
    &::-webkit-scrollbar {
       width: 2px;
@@ -1158,8 +1158,14 @@ article .bn-file-block-content-wrapper {
    }
 
    &::-webkit-scrollbar-track {
-      margin-top: 16px;
-      margin-bottom: 16px;
+      margin-block: 16px;
+   }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+   .scrollbar {
+      scrollbar-color: var(--color-scrollbar) transparent;
+      scrollbar-width: thin;
    }
 }
 
