@@ -4,14 +4,14 @@ import { LuSunMedium, LuTableOfContents } from 'react-icons/lu';
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import { IoMoonOutline, IoOptions } from 'react-icons/io5';
 import { AnimatePresence, motion } from 'motion/react';
-import { useIntersectionObserver } from '@/src/hooks/use-intersection-observer';
-import { useEffect, useState } from 'react';
-import { EXCLUDED_HEADINGS } from '@/src/utils/config';
+import { useEffect, useRef, useState } from 'react';
 import { useOutsideClick } from '@/src/hooks/use-outside-click';
 import { useTranslations } from 'next-intl';
 import { useMediaQuery } from 'react-responsive';
 import { FaRegComment } from 'react-icons/fa6';
+import { useHeadings } from '@/src/hooks/use-headings';
 import { useTheme } from 'next-themes';
+import { useScrollFade } from '@/src/hooks/use-scroll-fade';
 
 function Options() {
    const t = useTranslations('Article');
@@ -26,40 +26,14 @@ function Options() {
    const [openMenu, setOpenMenu] = useState(false);
    const ref = useOutsideClick(() => setOpenMenu(false), false);
 
-   // - Headings
-   const [headings, setHeadings] = useState([]);
-   const [activeId, setActiveId] = useState();
+   const listRef = useRef(null);
+   const fade = useScrollFade(listRef, openTable);
 
-   useEffect(() => {
-      const headingElementsRaw = Array.from(
-         document.querySelectorAll('h2, h3'),
-      ).slice(1, -1);
+   const mask = `linear-gradient(to bottom, ${
+      fade.top ? 'transparent, black 4rem' : 'black'
+   }, ${fade.bottom ? 'black calc(100% - 4rem), transparent' : 'black'})`;
 
-      const headingElements = headingElementsRaw
-         .filter((item) => {
-            const text = item.innerText.trim().toLowerCase();
-            return !EXCLUDED_HEADINGS.some((word) => text.includes(word));
-         })
-         .map((item, index) => {
-            const slug = item.innerText
-               .toLowerCase()
-               .replace(/\s+/g, '-')
-               .replace(/[^\w\-]+/g, '');
-
-            const id = `${slug}-${index}`;
-            item.setAttribute('id', id);
-
-            return {
-               id,
-               innerText: item.innerText,
-               localName: item.localName,
-            };
-         });
-
-      setHeadings(headingElements);
-   }, []);
-
-   useIntersectionObserver(setActiveId, activeId);
+   const { headings, activeId } = useHeadings();
    const isBellowMdRaw = useMediaQuery({ maxWidth: 768 });
    const isBellowMd = mounted && isBellowMdRaw;
 
@@ -151,7 +125,7 @@ function Options() {
                   <AnimatePresence>
                      {openTable && (
                         <motion.div
-                           className="absolute bottom-0 font-secondary max-h-[32rem] md:max-h-[37rem] xs:max-h-[41rem] short:max-h-[60rem] shorter:max-h-[16.5rem] right-20 md:right-24.5 flex flex-col py-4 pb-2 xs:pb-4 px-2 md:px-2.5 border border-primary-300/50 lg:border-primary-300/80 dark:border-primary-300/35 lg:dark:border-primary-300/35 rounded-2xl xs:rounded-3xl bg-white dark:bg-transparent xl:dark:bg-primary/90 backdrop-blur-3xl overflow-y-auto scrollbar shadow-dashboard 2xl:shadow-none md:shadow-menu dark:shadow-none md:dark:shadow-none md:text-2xl will-change-transform select-none overflow-x-hidden"
+                           className="absolute bottom-0 font-secondary max-h-[32rem] md:max-h-[37rem] xs:max-h-[41rem] short:max-h-[60rem] shorter:max-h-[16.5rem] right-20 md:right-24.5 flex flex-col border border-primary-300/50 lg:border-primary-300/80 dark:border-primary-300/35 lg:dark:border-primary-300/35 rounded-2xl xs:rounded-3xl bg-white dark:bg-transparent xl:dark:bg-primary/90 backdrop-blur-3xl overflow-hidden scrollbar-none shadow-dashboard 2xl:shadow-none md:shadow-menu dark:shadow-none md:dark:shadow-none md:text-2xl will-change-transform select-none overflow-x-hidden"
                            ref={tableRef}
                            key="table-of-contents"
                            initial={{ opacity: 0, x: 8, scale: 0.97 }}
@@ -164,42 +138,48 @@ function Options() {
                               duration: 0.12,
                            }}
                         >
-                           <span className="pb-3 mb-2 mx-6 md:mx-8 md:pt-0.5 border-b border-b-primary-400/25 text-primary-400">
-                              {t('toc')}
-                           </span>
+                           <div
+                              ref={listRef}
+                              style={{ maskImage: mask }}
+                              className="flex flex-col min-h-0 overflow-y-auto overflow-x-hidden scrollbar-none py-4 pb-2 xs:pb-4 px-2 md:px-2.5"
+                           >
+                              <span className="pb-3 mb-2 mx-6 md:mx-8 md:pt-0.5 border-b border-b-primary-400/25 text-primary-400">
+                                 {t('toc')}
+                              </span>
 
-                           {headings.map((item) => (
-                              <a
-                                 className={`w-[19rem] md:w-[22rem] sm:w-[63vw] py-2 md:py-2.5 hover:text-accent! transition duration-75 px-6 md:px-8 mb-[3px] xs:mb-0.5 hover:bg-primary-300/10 dark:hover:bg-primary-300/8 leading-6.5 md:leading-7 xs:leading-7.5 rounded-xl sm:font-semibold xs:font-medium ${
-                                    item.localName === 'h2' &&
-                                    'text-primary-600 sm:text-primary-600/90 dark:text-slate-300/85 sm:dark:text-slate-300/75'
-                                 } ${
-                                    item.localName === 'h3' &&
-                                    'sm:font-medium! xs:font-normal! pl-12 md:pl-14 text-primary-500/90 dark:text-primary-500/80'
-                                 } ${item.localName} ${
-                                    item.id === activeId &&
-                                    'text-accent! bg-primary-300/10 dark:bg-primary-300/8'
-                                 }`}
-                                 href={`#${item.id}`}
-                                 key={
-                                    item.id ||
-                                    `${item.localName}-${Math.random()}`
-                                 }
-                                 onClick={(e) => {
-                                    e.preventDefault();
-                                    document
-                                       .getElementById(`${item.id}`)
-                                       .scrollIntoView({
-                                          behavior: 'smooth',
-                                       });
+                              {headings.map((item) => (
+                                 <a
+                                    className={`w-[19rem] md:w-[22rem] sm:w-[63vw] py-2 md:py-2.5 hover:text-accent! transition duration-75 px-6 md:px-8 mb-[3px] xs:mb-0.5 hover:bg-primary-300/10 dark:hover:bg-primary-300/8 leading-6.5 md:leading-7 xs:leading-7.5 rounded-xl sm:font-semibold xs:font-medium first:mt-2 ${
+                                       item.localName === 'h2' &&
+                                       'text-primary-600 sm:text-primary-600/90 dark:text-slate-300/85 sm:dark:text-slate-300/75'
+                                    } ${
+                                       item.localName === 'h3' &&
+                                       'sm:font-medium! xs:font-normal! pl-12 md:pl-14 text-primary-500/90 dark:text-primary-500/80'
+                                    } ${item.localName} ${
+                                       item.id === activeId &&
+                                       'text-accent! bg-primary-300/10 dark:bg-primary-300/8'
+                                    }`}
+                                    href={`#${item.id}`}
+                                    key={
+                                       item.id ||
+                                       `${item.localName}-${Math.random()}`
+                                    }
+                                    onClick={(e) => {
+                                       e.preventDefault();
+                                       document
+                                          .getElementById(`${item.id}`)
+                                          .scrollIntoView({
+                                             behavior: 'smooth',
+                                          });
 
-                                    setOpenTable(false);
-                                    setOpenMenu(false);
-                                 }}
-                              >
-                                 {item.innerText}
-                              </a>
-                           ))}
+                                       setOpenTable(false);
+                                       setOpenMenu(false);
+                                    }}
+                                 >
+                                    {item.innerText}
+                                 </a>
+                              ))}
+                           </div>
                         </motion.div>
                      )}
 
