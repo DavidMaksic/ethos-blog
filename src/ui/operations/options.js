@@ -1,17 +1,17 @@
 'use client';
 
 import { LuSunMedium, LuTableOfContents } from 'react-icons/lu';
+import { useEffect, useRef, useState } from 'react';
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import { IoMoonOutline, IoOptions } from 'react-icons/io5';
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
 import { useOutsideClick } from '@/src/hooks/use-outside-click';
 import { useTranslations } from 'next-intl';
 import { useMediaQuery } from 'react-responsive';
+import { useScrollFade } from '@/src/hooks/use-scroll-fade';
 import { FaRegComment } from 'react-icons/fa6';
 import { useHeadings } from '@/src/hooks/use-headings';
 import { useTheme } from 'next-themes';
-import { useScrollFade } from '@/src/hooks/use-scroll-fade';
 
 function Options() {
    const t = useTranslations('Article');
@@ -40,7 +40,7 @@ function Options() {
    return (
       <>
          <IoOptions
-            className={`fixed bottom-13 2xl:bottom-11 lg:bottom-11.5 md:bottom-9 right-24 2xl:right-12 lg:right-15 md:right-9 xs:right-7.5 2xs:right-7 size-16 md:size-20.5 bg-white dark:bg-transparent xl:dark:bg-primary/90 sm:dark:bg-primary-200/90 backdrop-blur-3xl border border-quaternary dark:border-primary-300/35 md:dark:border-primary-300/25 p-3.5 md:p-4.5 rounded-full box-shadow md:shadow-menu transition-bg_border cursor-pointer z-30 ${
+            className={`fixed bottom-13 2xl:bottom-11 lg:bottom-11.5 md:bottom-9 right-24 2xl:right-12 lg:right-15 md:right-9 xs:right-7.5 2xs:right-7 size-16 md:size-20.5 bg-white dark:bg-transparent xl:dark:bg-primary/90 md:dark:bg-primary-200/90 backdrop-blur-3xl border border-quaternary dark:border-primary-300/35 md:dark:border-primary-300/25 p-3.5 md:p-4.5 rounded-full box-shadow md:shadow-menu transition-bg_border cursor-pointer z-30 ${
                !isBellowMd && 'hover:bg-white/20 dark:hover:bg-primary-400/10'
             } ${
                openTable
@@ -60,7 +60,7 @@ function Options() {
          <AnimatePresence>
             {openMenu && (
                <motion.ul
-                  className={`fixed bottom-32 2xl:bottom-30 lg:bottom-30.5 md:bottom-33 right-24 2xl:right-12 lg:right-15 md:right-9 xs:right-7.5 2xs:right-7 px-1 md:px-2 flex flex-col items-center bg-white dark:bg-transparent xl:dark:bg-primary/90 sm:dark:bg-primary-200/90 before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:backdrop-blur-3xl border border-quaternary dark:border-primary-300/35 md:dark:border-primary-300/25 rounded-3xl [&_svg]:cursor-pointer box-shadow md:shadow-menu will-change-transform z-30 ${
+                  className={`fixed bottom-32 2xl:bottom-30 lg:bottom-30.5 md:bottom-33 right-24 2xl:right-12 lg:right-15 md:right-9 xs:right-7.5 2xs:right-7 px-1 md:px-2 flex flex-col items-center bg-white dark:bg-transparent xl:dark:bg-primary/90 md:dark:bg-primary-200/90 before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:backdrop-blur-3xl border border-quaternary dark:border-primary-300/35 md:dark:border-primary-300/25 rounded-3xl [&_svg]:cursor-pointer box-shadow md:shadow-menu will-change-transform z-30 ${
                      openTable
                         ? 'md:dark:shadow-none lg:dark:bg-primary/90!'
                         : 'md:dark:shadow-menu-dark'
@@ -200,7 +200,7 @@ function Options() {
          </AnimatePresence>
 
          <span
-            className={`fixed top-0 left-0 h-screen w-full z-20 bg-black/10 dark:bg-[#41455334] backdrop-blur-2xl transition-opacity hidden xl:block ${
+            className={`fixed top-0 left-0 h-screen w-full z-20 bg-black/10 dark:bg-[#41455334] backdrop-blur-2xl transition-opacity hidden md:block ${
                openTable
                   ? 'opacity-100 pointer-events-auto'
                   : 'opacity-0 pointer-events-none'
